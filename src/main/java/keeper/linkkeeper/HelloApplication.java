@@ -1,42 +1,49 @@
 package keeper.linkkeeper;
 
 import javafx.application.Application;
-import javafx.fxml.FXMLLoader;
-import javafx.geometry.Insets;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
+import javafx.geometry.Orientation;
+import javafx.geometry.Pos;
 import javafx.scene.Scene;
-import javafx.scene.control.Button;
-import javafx.scene.control.Label;
-import javafx.scene.control.TextField;
-import javafx.scene.layout.StackPane;
-import javafx.scene.layout.VBox;
+import javafx.scene.control.*;
+
+import javafx.scene.layout.FlowPane;
 import javafx.stage.Stage;
 
-import javax.swing.*;
-import java.io.IOException;
+import java.util.Arrays;
+import java.util.List;
 
 public class HelloApplication extends Application {
-    @Override
-    public void start(Stage stage) throws IOException {
-        Label label = new Label("Введите ссылку");
-
-        TextField textField = new TextField();
-        textField.setPromptText("Введите ссылку");
-        textField.setPrefWidth(200);
-        StackPane root = new StackPane(label);
-        Button input = new Button("Сохранить ссылку");
-        input.setOnAction(event -> {
-            String inputText = textField.getText().trim();
-        });
-        VBox vbox = new VBox(10, label, textField, input);
-        root.setPadding(new Insets(20));
-        Scene scene = new Scene(vbox);
-        stage.setScene(scene);
-        stage.setTitle("Java FX");
-        stage.show();
-    }
-
     public static void main(String[] args) {
         launch();
         System.out.println("Hello World!");
+        //ManagerGroups.registerGroup("my like");
+        List<String> names = ManagerGroups.groupList().stream().map(Group::getGroupName).toList();
+        System.out.println(Arrays.toString(names.toArray()));
+        ManagerGroups.deleteGroup("поисковики");
+        System.out.println(ManagerLinks.getLinks());
+    }
+
+    @Override
+    public void start(Stage stage) {
+        stage.setTitle("Links Keeper");
+
+        FlowPane root = new FlowPane(Orientation.VERTICAL, 10, 10);
+        root.setAlignment(Pos.CENTER);
+
+        Scene scene = new Scene(root, 400, 300);
+        stage.setScene(scene);
+
+        Label label = new Label("Добавить ссылку");
+
+        List<String> names = ManagerGroups.groupList().stream().map(Group::getGroupName).toList();
+        ObservableList<String> observableList = FXCollections.observableList(names);
+        ListView<String> listView = new ListView(observableList);
+        listView.setPrefSize(100, 100);
+        MultipleSelectionModel<String> selectionModel = listView.getSelectionModel();
+
+        root.getChildren().addAll(label, GroupButtons.buttonPanel(), listView);
+        stage.show();
     }
 }

@@ -3,13 +3,15 @@ package keeper.linkkeeper;
 import java.io.Serial;
 import java.io.Serializable;
 
-public class Link implements Serializable {
+public class Link<T, V> implements Serializable {
     @Serial
     private static final long serialVersionUID = 1L;
     private int id;
-    private String link;
+    private final T category;
+    private final V link;
 
-    public Link(String link) {
+    public Link(T category, V link) {
+        this.category = category;
         this.link = link;
     }
 
@@ -21,19 +23,20 @@ public class Link implements Serializable {
         this.id = id;
     }
 
-    public String getLink() {
-        return link;
+    public T getCategory() {
+        return category;
     }
 
-    public void setLink(String link) {
-        this.link = link;
+    public V getLink() {
+        return link;
     }
 
     @Override
     public String toString() {
         return "Link{" +
                 "id=" + id +
-                ", link='" + link + '\'' +
+                ", category=" + category +
+                ", link=" + link +
                 '}';
     }
 }
